@@ -8,7 +8,7 @@ You can install Gridazor via NuGet Package Manager:
 Install-Package Gridazor
 ```
 
-Import the Aggrid library in your page/ layout:
+Import the Aggrid library in your page/layout:
 
 ```csharp
 <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
@@ -140,7 +140,7 @@ and you must configure it from javascript only:
 ```
 
 ### File cell
-Gridazor offers basic file input so you can upload the files and download them.
+Gridazor offers basic file input so you can upload and download the files.
 To use it you should define a property that implements the `IFileInput` interface:
 ```csharp
 public class FileInput : IFileInput
