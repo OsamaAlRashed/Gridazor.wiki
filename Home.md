@@ -62,31 +62,36 @@ Gridazor object has the following properties:
 See more here about the column definition: https://www.ag-grid.com/javascript-data-grid/column-definitions/
 
 In your class, you can configure the properties using Attributes:
- - [CellDataType("Cell Type")]: the data type of cell data, please see: https://www.ag-grid.com/javascript-data-grid/cell-data-types/
- - [CellEditor("Cell Editor")]: specify the cell editor, please see: https://www.ag-grid.com/javascript-data-grid/cell-editors/
- - [Editable(true / false)]: specify whether the property is editable in the grid.
- - [Field("Filed Name")]: specify the field name for the grid column
- - [HeaderName("Header Name")]: specify a custom header name for the grid column.
- - [Hide]: specify that the column should be hidden.
- - [Required(true / false)]: specify whether the property is required, the default is true for the non-nullable value type, and false otherwise.
- - [RowSelection]: specify that the column is selectable, this attribute will add these properties behind the sense:
+ - ```[CellDataType("Cell Type")]```: specify the data type of a column's cell, please see: https://www.ag-grid.com/javascript-data-grid/cell-data-types/
+ - ```[CellEditor("Cell Editor")]```: specify the cell editor, please see: https://www.ag-grid.com/javascript-data-grid/cell-editors/
+ - ```[Editable(true / false)]```: specify whether the property is editable in the grid.
+ - ```[Field("Filed Name")]```: specify the field name for the grid column
+ - ```[HeaderName("Header Name")]```: specify a custom header name for the grid column.
+ - ```[Hide]```: specify that the column should be hidden.
+ - ```[Required(true / false)]```: specify whether the property is required, the default is true for the non-nullable value type, and false otherwise.
+ - ```[RowSelection]```: specify that the column is selectable, this attribute will add these properties behind the sense:
    ```js
 headerCheckboxSelection: true,
 checkboxSelection: true,
 showDisabledCheckboxes: true
    ```
+see more: https://www.ag-grid.com/javascript-data-grid/row-selection/
 
-   
+Example usage:
 
+```csharp
+public class Product
+{
+    [Editable(false)]
+    [Hide]
+    [Required(false)] // auto generated
+    public Guid Id { get; set; } = Guid.NewGuid();
 
+    [RowSelection]
+    [Required(true)]
+    public string Name { get; set; } = string.Empty;
 
-
-
-
-
-
-
-
-
-
-
+    [CellEditor("agLargeTextCellEditor")]
+    public string? Description { get; set; }
+}
+```
