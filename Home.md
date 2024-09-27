@@ -14,8 +14,7 @@ Import the Aggrid library in your page/layout:
 <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
 ```
 
-Download this zip file that contains all the required CSS/js files, later I will try to include it inside the Nuget package itself:
-
+Download this zip file that contains all the required CSS/js files, later I will try to include it inside the Nuget package itself.
 
 Import Gridazor.js file into your page or layout:
 
