@@ -14,12 +14,13 @@ Import the Aggrid library in your page/layout:
 <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
 ```
 
-Download this zip file that contains all the required CSS/js files, later I will try to include it inside the Nuget package itself.
+Download this zip file that contains all the required CSS/js files, later I will try to include it inside the Nuget package itself:
+
 
 Import Gridazor.js file into your page or layout:
 
 ```csharp
-<script src="yourPath/Gridazor/Gridazor.js"></script>
+<script src="yourPath/Gridazor.js"></script>
 ```
 
 ## Usage
@@ -38,9 +39,9 @@ In the View you can add your form and use Gridazor HTML helper:
 @Html.GridEditorFor(x => x.Products, "myGrid", "ag-theme-quartz")
 ```
 GridEditorFor takes 3 parameters:
-  1- Expression represents the list
-  2- The ID for the grid.
-  3- The AG Grid theme to apply, please see: https://www.ag-grid.com/javascript-data-grid/themes
+  - Expression represents the list
+  - The ID for the grid.
+  - The AG Grid theme to apply, please see: https://www.ag-grid.com/javascript-data-grid/themes
 
 In the scripts part you must initiate the Gridazor object:
 ```js
@@ -51,6 +52,7 @@ const gridazor = new Gridazor(gridElement, {
     deleteButtonId: "delete-button"
 });
 ```
+
 Gridazor object has the following properties:
 - ```propertyName```: The name of your list property, and it's required.
 - ```enableRtl```: enables right to left direction, the default is false.
@@ -70,13 +72,12 @@ In your class, you can configure the properties using Attributes:
  - `[Hide]`: specify that the column should be hidden.
  - `[Required(true / false)]`: specify whether the property is required, the default is true for the non-nullable value type, and false otherwise.
  - `[RowSelection]`: specify that the column is selectable, this attribute will add these properties behind the sense:
-   
-```js
-headerCheckboxSelection: true,
-checkboxSelection: true,
-showDisabledCheckboxes: true
-```
-see more: https://www.ag-grid.com/javascript-data-grid/row-selection/
+   ```js
+   headerCheckboxSelection: true,
+   checkboxSelection: true,
+   showDisabledCheckboxes: true
+   ```
+See more: https://www.ag-grid.com/javascript-data-grid/row-selection/
 
 Example usage:
 
@@ -117,11 +118,16 @@ Aggrid provides two select editors:
 - 'agSelectCellEditor': https://www.ag-grid.com/angular-data-grid/provided-cell-editors-select/ (Free)
 - 'agRichSelectCellEditor': https://www.ag-grid.com/angular-data-grid/provided-cell-editors-rich-select/ (Paid)
 
-the issue is with 'agSelectCellEditor' is very limited, so if you don't need to go with paid option, I added a custom Dropdown, and you can find it inside the zip file.
+the issue with 'agSelectCellEditor' is very limited, so if you don't need to go with paid option, I added a custom Dropdown, and you can find it inside the zip file.
 To use it you should GridazorDropdown.css and GridazorDropdown.js:
 ```csharp
 <link rel="stylesheet" href="~/lib/Gridazor/GridazorDropdown/GridazorDropdown.css" />
 <script src="~/lib/Gridazor/GridazorDropdown/GridazorDropdown.js"></script>
+```
+
+Add the property in your class:
+```csharp
+public int CatId { get; set; }
 ```
 
 and you must configure it from javascript only:
