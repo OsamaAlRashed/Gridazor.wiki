@@ -1,5 +1,15 @@
 Welcome to the Gridazor wiki!
 
+## Overview
+
+If you're using ASP.NET Core MVC or Razor Pages, you've likely encountered scenarios where you need to submit a list of objects with the ability to add, update, and delete items. While there are many solutions using Ajax or repeaters, I prefer to handle this without excessive JavaScript or Ajax.
+
+Gridazor aims to provide HTML Helpers that allow you to easily manipulate lists, much like basic properties (such as numbers or strings), without requiring tons of JavaScript. Most configurations can be done directly from C#!
+
+## Structure
+
+Gridazor uses the Ag-Grid library on the front-end, so it’s essential to familiarize yourself with it. The key feature to understand is column definitions (columnDefs), which allow you to specify details like data type and header names. Gridazor enables you to define columns directly in C#.
+
 ## Installation
 
 You can install Gridazor via NuGet Package Manager:
@@ -8,7 +18,7 @@ You can install Gridazor via NuGet Package Manager:
 Install-Package Gridazor
 ```
 
-Import the Aggrid library in your page/layout:
+Import the [Ag Grid](https://www.ag-grid.com/) library in your page/layout:
 
 ```csharp
 <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
@@ -29,6 +39,25 @@ Define your list inside your ViewModel:
 public class IndexVM
 {
     public List<Product> Products { get; set; } = [];
+}
+```
+
+Example usage:
+
+```csharp
+public class Product
+{
+    [Editable(false)]
+    [Hide]
+    [Required(false)] // auto generated
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    [RowSelection]
+    [Required(true)]
+    public string Name { get; set; } = string.Empty;
+
+    [CellEditor("agLargeTextCellEditor")]
+    public string? Description { get; set; }
 }
 ```
 
@@ -59,7 +88,21 @@ Gridazor object has the following properties:
 - ```deleteButtonId```: the id of the custom delete button, if you set enableDelete to true then you should pass the id.
 - ```addByButton```: enables adding the row by custom button, the default is false where when you fill all required cells, then the row will be inserted automatically.
 - ```addButtonId```: the id of the custom add button, if you set addByButton to true then you should pass the id.
-- ```overrideColumnDefs```: list of column definitions that override the column definition in csharp, by now the override will override the whole object, I'm working on it to make the overriding by property.
+- ```overrideColumnDefs```: list of column definitions that override the column definition in csharp, so if you want to configure the column with something not available by csharp configuration, you can use this, if you add property that already exists, it will override it, here it is example:
+
+```charp
+    [Required(true)]
+    public string Name { get; set; } = string.Empty;
+```
+
+```js
+{
+    field: "name",
+    headerName: "Product Name"
+}
+```
+
+
 See more here about the column definition: https://www.ag-grid.com/javascript-data-grid/column-definitions/
 
 In your class, you can configure the properties using Attributes:
@@ -77,25 +120,6 @@ In your class, you can configure the properties using Attributes:
    showDisabledCheckboxes: true
    ```
 See more: https://www.ag-grid.com/javascript-data-grid/row-selection/
-
-Example usage:
-
-```csharp
-public class Product
-{
-    [Editable(false)]
-    [Hide]
-    [Required(false)] // auto generated
-    public Guid Id { get; set; } = Guid.NewGuid();
-
-    [RowSelection]
-    [Required(true)]
-    public string Name { get; set; } = string.Empty;
-
-    [CellEditor("agLargeTextCellEditor")]
-    public string? Description { get; set; }
-}
-```
 
 ## Advance
 
